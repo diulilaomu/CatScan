@@ -7,6 +7,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <queries>
+        <package android:name="com.engcamera" />
+    </queries>
     <application
         android:name=".CatScanApplication"
         android:allowBackup="true"
@@ -18,6 +21,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CatScanDemo"
         android:usesCleartextTraffic="true">
+        <!-- 宿主提供取景器的亮度帧。识别结果仅回给调用方，不进入采集与同步链路。 -->
+        <meta-data android:name="com.engcamera.qr.PROTOCOL" android:value="1" />
+        <service
+            android:name=".QrScannerService"
+            android:exported="true"
+            android:permission="com.engcamera.permission.USE_CATSCAN" />
         <activity
             android:name=".ui.main.MainActivity"
             android:exported="true"
